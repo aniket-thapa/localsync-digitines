@@ -36,7 +36,9 @@ app.use('/files', express.static(path.join(__dirname, 'uploads')));
 
 // 3. MongoDB Connection
 mongoose
-  .connect('mongodb://127.0.0.1:27017/digitines-local-sync')
+  .connect(
+    'mongodb+srv://aniket:MiPppgfoqQtFPgWh@cluster0.axsfl9p.mongodb.net/?retryWrites=true&w=majority/digitines-local-sync',
+  )
   .then(() => console.log('✅ MongoDB Connected'))
   .catch((err) => console.error('❌ DB Error:', err));
 

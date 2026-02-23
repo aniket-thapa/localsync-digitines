@@ -384,6 +384,25 @@ function App() {
               </h2>
             </div>
 
+            <div className="p-4 bg-white border-t border-slate-100">
+              <div className="relative">
+                <input
+                  type="text"
+                  className="w-full pl-4 pr-12 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition text-sm"
+                  placeholder="Type text or paste link..."
+                  value={noteInput}
+                  onChange={(e) => setNoteInput(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && handlePostNote()}
+                />
+                <button
+                  onClick={handlePostNote}
+                  className="absolute right-2 top-2 p-1.5 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition shadow-sm"
+                >
+                  <Send size={16} />
+                </button>
+              </div>
+            </div>
+
             <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50/30">
               {notes.length === 0 && (
                 <div className="h-32 flex items-center justify-center text-slate-400 text-sm italic">
@@ -429,25 +448,6 @@ function App() {
                   </div>
                 </div>
               ))}
-            </div>
-
-            <div className="p-4 bg-white border-t border-slate-100">
-              <div className="relative">
-                <input
-                  type="text"
-                  className="w-full pl-4 pr-12 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition text-sm"
-                  placeholder="Type text or paste link..."
-                  value={noteInput}
-                  onChange={(e) => setNoteInput(e.target.value)}
-                  onKeyDown={(e) => e.key === 'Enter' && handlePostNote()}
-                />
-                <button
-                  onClick={handlePostNote}
-                  className="absolute right-2 top-2 p-1.5 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition shadow-sm"
-                >
-                  <Send size={16} />
-                </button>
-              </div>
             </div>
           </div>
         </div>
